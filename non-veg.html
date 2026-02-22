@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BLAZE~26 FOOD REGISTER</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',Arial;
+  min-height:100vh;
+  background: radial-gradient(circle at top left,#112240,#0a192f,#020c1b);
+  overflow-x:hidden;
+  color:#fff;
+}
+
+/* animated glowing circles */
+body::before,
+body::after{
+  content:'';
+  position:fixed;
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  filter:blur(120px);
+  z-index:-1;
+}
+
+body::before{
+  background:#00f5ff;
+  top:-80px;
+  left:-80px;
+  animation:moveGlow 8s ease-in-out infinite alternate;
+}
+
+body::after{
+  background:#facc15;
+  bottom:-100px;
+  right:-80px;
+  animation:moveGlow2 10s ease-in-out infinite alternate;
+}
+
+@keyframes moveGlow{
+  from{transform:translate(0,0);}
+  to{transform:translate(80px,80px);}
+}
+@keyframes moveGlow2{
+  from{transform:translate(0,0);}
+  to{transform:translate(-70px,-60px);}
+}
+
+/* MAIN CARD */
+.container{
+  max-width:750px;
+  margin:40px auto;
+  padding:28px;
+  border-radius:24px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.2);
+}
+
+h2{
+  text-align:center;
+  margin-bottom:24px;
+  color:#facc15;
+}
+
+/* FORM */
+form{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+label{
+  font-weight:600;
+}
+
+input{
+  width:100%;
+  padding:13px;
+  border-radius:12px;
+  border:none;
+  background:#fff;
+  color:#000;
+}
+
+.person-box{
+  background:rgba(255,255,255,0.12);
+  padding:12px;
+  border-radius:14px;
+  margin-top:10px;
+}
+
+/* BUTTON */
+button{
+  padding:12px 30px;
+  border:none;
+  border-radius:999px;
+  background:linear-gradient(90deg,#facc15,#ffdd57);
+  font-weight:700;
+  cursor:pointer;
+}
+
+#downloadBtn{
+  display:none;
+  margin-top:10px;
+  background:linear-gradient(90deg,#00f5ff,#00c6ff);
+}
+
+.qr{
+  text-align:center;
+}
+</style>
+
+  <style>
+/* ===== PAYMENT SECTION ===== */
+.payment-box{
+    text-align:center;
+    margin-top:12px;
+}
+
+.payment-btn{
+    background:#00f5ff;
+    color:#000;
+    padding:12px 20px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:bold;
+    display:inline-block;
+    transition:0.3s;
+    box-shadow:0 0 10px rgba(0,245,255,0.5);
+}
+
+.payment-btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 18px rgba(0,245,255,0.9);
+}
+
+/* ===== REQUIRED CHECKBOX STYLE ===== */
+.payment-check{
+    margin-top:14px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    font-size:15px;
+    font-weight:600;
+}
+
+.payment-check input{
+    width:18px;
+    height:18px;
+    cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>BLAZE~26</h2>
+<h2>NON-VEG FOOD REGISTRATION</h2>
+
+<form id="foodForm">
+
+<label>Team Name</label>
+<input id="name" required>
+
+<label>Event Name</label>
+<input id="event" required>
+
+<label>College</label>
+<input id="college" required>
+
+<label>Department</label>
+<input id="department">
+
+<label>Mobile Number</label>
+<input id="mobile" required>
+
+<!-- FOOD TYPE FIXED -->
+<label>Food Type</label>
+<input id="foodType" value="Non-Veg" readonly>
+
+<label>Number of Persons</label>
+<input type="number" id="count" min="1" value="1"
+oninput="generatePersons()" required>
+
+<div id="personsContainer"></div>
+
+<label>Total Amount</label>
+<input id="amount" readonly value="₹150">
+
+<label>UPI Transaction ID</label>
+<input id="paymentId" placeholder="Enter Transaction ID" required>
+
+<div class="qr">
+<p><b>Scan QR & Pay</b></p>
+<img src="150.jpeg" width="180">
+</div>
+
+<!-- ===== PAYMENT SECTION ===== -->
+<label><b>UPLOAD PAYMENT SCREENSHOT:</b></label>
+
+<div class="payment-box">
+    <a href="https://forms.gle/PgX8DrWwwk1steNY7"
+       target="_blank"
+       class="payment-btn">
+       📤 Upload Payment Screenshot
+    </a>
+</div>
+
+<div class="payment-check">
+    <input type="checkbox" id="paymentDone" required>
+    <label for="paymentDone">I have uploaded the payment screenshot</label>
+</div>
+
+<center><P>(AFTER SUBMISSION DOWNLOAD YOUR PDF)</P></center>
+
+<button type="submit">Submit</button>
+
+<button type="button" id="downloadBtn" onclick="downloadPDF()">
+Download PDF
+</button>
+
+</form>
+</div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+<!-- jsPDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+firebase.initializeApp({
+  apiKey: "AIzaSyDAa9L8bhkR-_CL7Zs_8AhQx3tLOv0IJTo",
+  authDomain: "brototype-86048.firebaseapp.com",
+  projectId: "brototype-86048"
+});
+
+const db = firebase.firestore();
+let pdfData={};
+
+function generatePersons(){
+  const count = parseInt(document.getElementById("count").value);
+  const container=document.getElementById("personsContainer");
+  container.innerHTML="";
+
+  for(let i=1;i<=count;i++){
+    container.innerHTML += `
+    <div class="person-box">
+      <label>Person ${i} Name</label>
+      <input class="personName" required>
+    </div>`;
+  }
+
+  document.getElementById("amount").value="₹"+(count*150);
+}
+generatePersons();
+
+document.getElementById("foodForm").addEventListener("submit",async(e)=>{
+  e.preventDefault();
+
+  const persons=[];
+  document.querySelectorAll(".personName").forEach(i=>{
+    persons.push(i.value);
+  });
+
+  /* FIXED DATA READ */
+  pdfData={
+    name:document.getElementById("name").value,
+    event:document.getElementById("event").value,
+    college:document.getElementById("college").value,
+    department:document.getElementById("department").value,
+    mobile:document.getElementById("mobile").value,
+    foodType:document.getElementById("foodType").value,
+    personsCount:document.getElementById("count").value,
+    personNames:persons,
+    amount:document.getElementById("amount").value,
+    paymentId:document.getElementById("paymentId").value
+  };
+
+  try{
+    await db.collection("nonveg.food.registration").add({
+      ...pdfData,
+      createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    alert("Food Registration Successful!");
+    document.getElementById("downloadBtn").style.display="inline-block";
+
+  }catch(err){
+    alert("Error Saving Data");
+    console.log(err);
+  }
+});
+
+async function downloadPDF(){
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  const pageWidth = doc.internal.pageSize.getWidth();
+
+  /* ===== LOAD LOGOS ===== */
+  const collegeLogo = new Image();
+  collegeLogo.src = "College Logo.png";
+
+  const deptLogo = new Image();
+  deptLogo.src = "Departme Logo.png";
+
+  // wait images load
+  await new Promise(resolve=>{
+    collegeLogo.onload = resolve;
+  });
+  await new Promise(resolve=>{
+    deptLogo.onload = resolve;
+  });
+
+  // convert image to base64
+  function imgToBase64(img){
+    const canvas=document.createElement("canvas");
+    canvas.width=img.width;
+    canvas.height=img.height;
+    const ctx=canvas.getContext("2d");
+    ctx.drawImage(img,0,0);
+    return canvas.toDataURL("image/png");
+  }
+
+  const collegeBase64 = imgToBase64(collegeLogo);
+  const deptBase64 = imgToBase64(deptLogo);
+
+  /* ===== HEADER ===== */
+
+  doc.addImage(collegeBase64,"PNG",15,10,25,25);
+  doc.addImage(deptBase64,"PNG",170,10,25,25);
+
+  doc.setFont("helvetica","bold");
+  doc.setFontSize(14);
+  doc.text("Government College of Technology",pageWidth/2,18,{align:"center"});
+
+  doc.setFontSize(12);
+  doc.text("Department of Electronics & Instrumentation Engineering(EIEA)",pageWidth/2,25,{align:"center"});
+
+  doc.setFontSize(13);
+  doc.text("FOOD REGISTRATION DETAILS",pageWidth/2,32,{align:"center"});
+
+  doc.line(15,40,195,40);
+
+  /* ===== DETAILS ===== */
+
+  let y = 50;
+
+  function row(label,value){
+    doc.setFont("helvetica","bold");
+    doc.text(label,25,y);
+
+    doc.text(":",80,y);
+
+    doc.setFont("helvetica","normal");
+    doc.text(String(value || "-"),90,y);
+
+    y += 8;
+  }
+
+  row("Name",pdfData.name);
+  row("Event",pdfData.event);
+  row("College",pdfData.college);
+  row("Department",pdfData.department);
+  row("Mobile",pdfData.mobile);
+  row("Food Type",pdfData.foodType);
+  row("Persons",pdfData.personsCount);
+  row("Total Amount", "Rs. " + pdfData.amount.replace("₹",""));
+  row("Payment ID",pdfData.paymentId);
+
+  y += 5;
+
+  doc.setFont("helvetica","bold");
+  doc.text("Person Names :",25,y);
+  y += 8;
+
+  doc.setFont("helvetica","normal");
+  pdfData.personNames.forEach((p,i)=>{
+    doc.text((i+1)+". "+p,30,y);
+    y += 7;
+  });
+
+  /* ===== FOOTER ===== */
+  y += 10;
+  doc.setFont("helvetica","italic");
+  doc.setFontSize(10);
+  doc.text(
+    "Generated on: "+new Date().toLocaleString(),
+    pageWidth/2,
+    y,
+    {align:"center"}
+  );
+
+  doc.save(pdfData.name+"_Food_Registration.pdf");
+}
+
+</script>
+
+</body>
+</html>

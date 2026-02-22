@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BLAZE~26</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+@import url('https://fonts.cdnfonts.com/css/blanka');
+
+:root{
+  --bg1:#0f2027;
+  --bg2:#203a43;
+  --bg3:#2c5364;
+  --glass:rgba(255,255,255,0.08);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif;}
+
+body{
+  background:linear-gradient(-45deg,var(--bg1),var(--bg2),var(--bg3));
+  background-size:400% 400%;
+  animation:gradientMove 12s ease infinite;
+  color:#fff;
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+header{text-align:center;padding:30px 16px;}
+header h1{font-family:'Blanka';font-size:48px;}
+header h2{color:#facc15;margin-top:10px;}
+
+.container{max-width:1100px;margin:auto;padding:20px;}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+@media(max-width:768px){.grid{grid-template-columns:1fr;}}
+
+.card,.big-box{
+  background:var(--glass);
+  backdrop-filter:blur(12px);
+  border-radius:20px;
+  padding:18px;
+  border:1px solid rgba(255,255,255,.2);
+}
+
+input,textarea,select{
+  width:100%;
+  padding:14px;
+  margin-top:8px;
+  border:none;
+  border-radius:12px;
+  background:rgba(0,0,0,.15);
+  color:#fff;
+}
+
+select option{background:#203a43;color:#fff;}
+
+.submit-btn{
+  display:block;
+  margin:25px auto 0;
+  padding:14px 40px;
+  border:none;
+  border-radius:50px;
+  background:linear-gradient(45deg,#00f5ff,#007cf0);
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.check-wrapper{
+  margin-top:15px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px;
+  border-radius:12px;
+  background:rgba(255,255,255,0.08);
+}
+.check-wrapper input{width:22px;height:22px;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>BLAZE~26</h1>
+<h2>Cut and Create (Video Editing)</h2>
+<p>Register Page</p>
+</header>
+
+<div class="container">
+<form id="suggestionForm">
+
+<div class="grid">
+<div class="card"><h3>NAME:</h3><input id="name" required></div>
+<div class="card"><h3>COLLEGE:</h3><input id="college" required></div>
+<div class="card"><h3>DEPARTMENT:</h3><input id="department"></div>
+<div class="card"><h3>MOBILE NUMBER:</h3><input id="mobilenumber"></div>
+<div class="card"><h3>GMAIL ID:</h3><input id="email"></div>
+
+<div class="card">
+<h3>DISTRICT:</h3>
+<select id="city" required>
+<option value="">Select District</option>
+<option>Chennai</option>
+<option>Coimbatore</option>
+<option>Madurai</option>
+<option>Salem</option>
+<option>Tiruppur</option>
+<option>Erode</option>
+<option>Trichy</option>
+<option>Thanjavur</option>
+</select>
+</div>
+</div>
+
+<br>
+
+<div class="card">
+<h3>TOTAL AMOUNT:</h3>
+<input id="totalAmount" value="₹80" readonly>
+</div>
+
+<div class="big-box">
+<b>PAYMENT DETAILS</b>
+
+<div style="text-align:center;margin:15px 0;">
+<img src="80.jpeg" style="max-width:220px;border-radius:12px;">
+</div>
+
+<div class="card">
+<h3>Your UPI Transaction ID</h3>
+<input id="paymentId" required>
+</div>
+
+<br>
+
+<label><b>UPLOAD PAYMENT SCREENSHOT:</b></label>
+<div style="text-align:center;margin-top:10px;">
+<a href="https://forms.gle/Lh9a8t8wkw1bPcgLA" target="_blank"
+style="background:#00f5ff;color:#000;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:bold;">
+📤 Upload Payment Screenshot
+</a>
+</div>
+
+<div class="check-wrapper">
+<input type="checkbox" id="paymentDone" required>
+<span>I have uploaded payment screenshot</span>
+</div>
+
+<br><br>
+
+<label><b>UPLOAD VIDEO FILE (GOOGLE DRIVE):</b></label>
+<div style="text-align:center;margin-top:10px;">
+<a href="https://forms.gle/U87SxXjRyaKDaM8h7" target="_blank"
+style="background:#00f5ff;color:#000;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:bold;">
+📤 Upload Video to Drive
+</a>
+</div>
+
+<div class="check-wrapper">
+<input type="checkbox" id="videoUploaded" required>
+<span>I have uploaded the video</span>
+</div>
+</div>
+
+<div class="big-box">
+<b>ENTER EVENT NAME:</b>
+<textarea id="topic" required></textarea>
+</div>
+
+<center><p>(AFTER SUBMISSION DOWNLOAD YOUR PDF)</p></center>
+
+<button class="submit-btn" type="submit">Submit</button>
+
+<button id="downloadBtn" class="submit-btn" style="display:none;" type="button">
+Download Registration PDF
+</button>
+
+</form>
+</div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+
+firebase.initializeApp({
+  apiKey: "YOUR_API_KEY",
+  authDomain: "brototype-86048.firebaseapp.com",
+  projectId: "brototype-86048",
+});
+
+const db = firebase.firestore();
+const form = document.getElementById("suggestionForm");
+const downloadBtn = document.getElementById("downloadBtn");
+const MAX_REG = 10;
+
+let pdfData = {};
+
+/* CHECK LIMIT ON LOAD */
+window.onload = async ()=>{
+  const snap = await db.collection("Cut_Create_Registration").get();
+  if(snap.size >= MAX_REG){
+    alert("Registration Closed!");
+    window.location.href="index.html";
+  }
+};
+
+/* SUBMIT */
+form.addEventListener("submit", async (e)=>{
+  e.preventDefault();
+
+  const snap = await db.collection("Cut_Create_Registration").get();
+  if(snap.size >= MAX_REG){
+    alert("Registration Limit Reached!");
+    window.location.href="index.html";
+    return;
+  }
+
+  if(!document.getElementById("videoUploaded").checked){
+    alert("Please confirm video upload.");
+    return;
+  }
+
+  pdfData = {
+    name: document.getElementById("name").value.trim(),
+    college: document.getElementById("college").value.trim(),
+    department: document.getElementById("department").value.trim() || "",
+    mobile: document.getElementById("mobilenumber").value.trim() || "",
+    email: document.getElementById("email").value.trim() || "",
+    district: document.getElementById("city").value,
+    amount: document.getElementById("totalAmount").value,
+    event: document.getElementById("topic").value.trim(),
+    paymentId: document.getElementById("paymentId").value.trim(),
+    createdAt: new Date()
+  };
+
+  try{
+    await db.collection("Cut_Create_Registration").add(pdfData);
+    alert("Registration Successful!");
+    downloadBtn.style.display="block";
+  }catch(err){
+    alert("Error: " + err.message);
+  }
+});
+
+/* PDF */
+downloadBtn.onclick=function(){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  doc.setFontSize(16);
+  doc.text("BLAZE~26 Registration",105,20,{align:"center"});
+
+  let y=40;
+  function row(l,v){
+    doc.text(l+": "+(v||""),20,y);
+    y+=10;
+  }
+
+  row("Name",pdfData.name);
+  row("College",pdfData.college);
+  row("Department",pdfData.department);
+  row("Mobile",pdfData.mobile);
+  row("Email",pdfData.email);
+  row("District",pdfData.district);
+  row("Event",pdfData.event);
+  row("Payment ID",pdfData.paymentId);
+  row("Amount",pdfData.amount);
+  row("Date",new Date().toLocaleString());
+
+  doc.save(pdfData.name+"_Registration.pdf");
+};
+
+</script>
+
+</body>
+</html>

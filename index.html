@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>College Event Portal</title>
+<link rel="stylesheet" href="home.css">
+
+<style>
+
+/* ===== GENERAL ===== */
+body{
+  margin:0;
+  font-family:Arial;
+  background: url("download.JPG") center center / cover no-repeat fixed;
+}
+
+section{
+  padding:40px 20px;
+}
+
+h2{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+/* ===== PRIZE LIGHT CARD EFFECT (ADDED ONLY THIS) ===== */
+.prize-light-card{
+  max-width:320px;
+  margin:25px auto;
+  border-radius:20px;
+  overflow:hidden;
+  background:#000;
+  box-shadow:
+      0 0 20px rgba(0,255,255,0.35),
+      0 0 40px rgba(0,180,255,0.25),
+      0 0 70px rgba(0,255,255,0.18);
+  transition:0.3s;
+}
+
+.prize-light-card:hover{
+  transform:translateY(-5px) scale(1.02);
+  box-shadow:
+      0 0 30px rgba(0,255,255,0.5),
+      0 0 60px rgba(0,180,255,0.35);
+}
+
+.prize-light-card img{
+  width:100%;
+  display:block;
+}
+
+/* ===== HEADER FIX (MOBILE LOGO ALIGNMENT) ===== */
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  text-align:center;
+  padding:10px;
+}
+
+.logo{
+  width:90px;
+  max-width:100%;
+}
+
+.header-text{
+  flex:1;
+}
+
+/* ===== CARD GRID ===== */
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:20px;
+  max-width:1100px;
+  margin:auto;
+}
+
+/* ===== EVENT CARD ===== */
+.event-card{
+  background:#000000;
+  border-radius:16px;
+  padding:15px;
+  text-align:center;
+  box-shadow:0 6px 16px rgba(0, 0, 0, 0.15);
+  transition:.3s;
+}
+
+.event-card:hover{
+  transform:translateY(-5px);
+}
+
+/* ===== IMAGE FIX ===== */
+.event-card img{
+  width:100%;
+  border-radius:12px;
+  height:170px;
+  object-fit:cover;
+  display:block;
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width:768px){
+
+  .logo{
+    width:65px;
+  }
+
+  .header{
+    flex-direction:row;
+    justify-content:center;
+    gap:10px;
+  }
+
+  .header-text h1{
+    font-size:18px;
+  }
+
+  .header-text h3{
+    font-size:12px;
+  }
+
+  .event-card img{
+    height:auto;
+    max-height:220px;
+    object-fit:contain;
+    background:#000;
+  }
+}
+
+/* ===== BUTTON ===== */
+.event-card button{
+  margin:5px;
+  padding:10px 18px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  background:#007cf0;
+  color:#ffffff;
+}
+
+/* FOOD CARD STYLE */
+.food-grid{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  flex-wrap:wrap;
+}
+
+.food-card img{
+  width:220px;
+  border-radius:15px;
+}
+
+/* ===== PREVIOUS EVENT SECTION ===== */
+.previous-wrapper{
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  flex-wrap:wrap;
+  max-width:900px;
+  margin:auto;
+}
+
+.previous-card{
+  flex:1;
+  min-width:320px;
+  max-width:420px;
+  padding:12px;
+}
+
+/* ===== SLIDER ===== */
+.slider{
+  position:relative;
+  overflow:hidden;
+  border-radius:12px;
+  width:100%;
+}
+
+.slides{
+  display:flex;
+  width:100%;
+  transition:transform .3s ease;
+}
+
+.slides img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  flex:0 0 100%;
+  display:block;
+}
+
+.previous-card video{
+  width:100%;
+  height:220px;
+  border-radius:12px;
+  object-fit:cover;
+  display:block;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <img src="College Logo.png" class="logo right-logo">
+    <div class="header-text">
+        <h1>Government College of Technology</h1>
+        <h5>Thadagam Main Rd, Coimbatore, Tamil Nadu 641013</h5><br>
+        <h3>Department of Electronics & Instrumentation Engineering</h3>
+    </div>
+    <img src="Departme Logo.png" class="logo left-logo">
+</header>
+
+<!-- ABOUT -->
+<section>
+<h2>About the Department</h2>
+<p style="max-width:1000px;margin:auto;text-align:center;">
+The Department of Electronics & Instrumentation Engineering focuses on process control, control systems, sensors, industrial instrumentation, and modern technologies like IoT & IIoT. Established in 1984, the department provides strong laboratory facilities, industry collaboration, and practical learning to prepare students for research and industrial careers.
+</p>
+</section>
+
+<!-- PREVIOUS EVENT HIGHLIGHTS -->
+<section>
+<h2>Previous Event Highlights</h2>
+
+<div class="previous-wrapper">
+
+  <div class="event-card previous-card">
+    <div class="slider">
+      <div class="slides" id="slides">
+        <img src="image1.JPG">
+        <img src="image2.JPG">
+        <img src="image3.JPG">
+        <img src="BLAZE_25 (1).JPG">
+        <img src="BLAZE_25 (2).JPG">
+        <img src="BLAZE_25 (3).JPG">
+        <img src="BLAZE_25 (4).JPG">
+        <img src="BLAZE_25 (5).JPG">
+      </div>
+    </div>
+  </div>
+
+  <div class="event-card previous-card">
+    <video autoplay muted loop playsinline controls>
+      <source src="EIE.mp4" type="video/mp4">
+    </video>
+  </div>
+
+</div>
+</section>
+
+<!-- CURRENT EVENT -->
+<section class="current-event">
+<h2>Current Event</h2>
+<center><p><strong><h2>Event Name:</strong> BLAZE 2026</h2></p>
+<p><strong><h1>Date:</strong> 23 February 2026</h1></p></center>
+<p><strong><h2>Venue:</strong> College Auditorium</h2></p>
+</section>
+
+<!-- EVENT DETAILS -->
+<section>
+<h2>EVENT DETAILS</h2>
+
+<!-- COMBO EVENTS -->
+<section>
+<h2>COMBO EVENTS</h2>
+<div class="card-grid">
+<div class="event-card">
+<img src="ce2.jpeg">
+<h3>Paper Presentation & Fun Factory</h3>
+<button onclick="location.href='paperfun.html'">Event Registration</button>
+</div>
+</section>
+
+<h1 style="text-align:center;">TECH EVENTS</h1>
+
+<div class="card-grid">
+<div class="event-card">
+<img src="pp.jpeg">
+<h3>Paper Presentation</h3>
+<button onclick="location.href='paper-details.html'">Event Details</button>
+<button onclick="location.href='paper.html'">Event Registration</button>
+</div>
+
+<div class="event-card">
+<img src="cs.jpeg">
+<h3>Circuit Spark</h3>
+<button onclick="location.href='circuit-spark.html'">Event Details</button>
+<button onclick="location.href='csdata.html'">Event Registration</button>
+</div>
+</div>
+
+<br><br>
+<h1 style="text-align:center;">NON-TECH EVENTS</h1>
+
+<div class="card-grid">
+<div class="event-card">
+<img src="ce1.jpeg">
+<h3>IPL Auction</h3>
+<button onclick="location.href='IPL-auction.html'">Event Details</button>
+<button onclick="location.href='ipl.html'">Event Registration</button>
+</div>
+
+<div class="event-card">
+<img src="cc.jpeg">
+<h3>Cut and Create(ONLINE)</h3>
+<button onclick="location.href='cut-creat.html'">Event Details</button>
+<button onclick="location.href='ccv.html'">Event Registration</button>
+</div>
+
+<div class="event-card">
+<img src="ff.jpeg">
+<h3>Fun Factory</h3>
+<button onclick="location.href='fun-factory.html'">Event Details</button>
+<button onclick="location.href='ffdata.html'">Event Registration</button>
+</div>
+</div>
+</section>
+
+<!-- ===== PRIZE POOL LIGHT CARD (ADDED ONLY THIS BLOCK) ===== -->
+<div class="prize-light-card">
+  <img src="15.jpeg" alt="Prize Pool">
+</div>
+
+<!-- FOOD -->
+<section>
+<h2>FOOD (optional)</h2>
+<div class="food-grid">
+<div class="event-card food-card">
+<img src="veg.JPG">
+<h3>VEG FOOD</h3>
+<button onclick="location.href='veg-food.html'">VEG Register</button>
+</div>
+
+<div class="event-card food-card">
+<img src="nonveg.JPG">
+<h3>NON-VEG FOOD</h3>
+<button onclick="location.href='non-veg.html'">NON-VEG Register</button>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+<h2>EVENT COORDINATORS</h2>
+<p><strong>(MURUGAN E) Tech lead contact :</strong> +91 63847 98375</p>
+<p><strong>(SATHISHKUMAR M) Non-Tech lead contact :</strong> +91 70109 00056</p>
+</section>
+
+<script>
+let index = 0;
+const slides = document.getElementById("slides");
+const total = slides.children.length;
+
+function showSlide(){
+  slides.style.transform = "translateX(-" + (index * 100) + "%)";
+}
+</script>
+
+</body>
+</html>

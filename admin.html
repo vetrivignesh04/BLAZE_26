@@ -1,0 +1,29 @@
+<div id="records"></div>
+
+<script>
+db.collection("videoSuggestions").get().then(snapshot => {
+
+  snapshot.forEach(doc => {
+
+    let data = doc.data();
+
+    document.getElementById("records").innerHTML += `
+
+      <div style="border:1px solid black;padding:10px;margin:10px;">
+
+        <p>Name: ${data.name}</p>
+        <p>College: ${data.college}</p>
+        <p>Amount: ${data.amount}</p>
+
+        <a href="${data.paymentScreenshot}" target="_blank">
+           View Payment Screenshot
+        </a>
+
+      </div>
+
+    `;
+
+  });
+
+});
+</script>

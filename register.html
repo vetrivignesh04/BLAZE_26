@@ -1,0 +1,944 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BLAZE~26</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+    @import url('https://fonts.cdnfonts.com/css/blanka');
+
+:root{
+  --bg:#d9f7c9;
+  --card:#ffffff;
+  --text:#0f172a;
+  --accent:#facc15;
+}
+
+*{
+  box-sizing:border-box;
+  font-family:Inter,sans-serif;
+  margin:0;
+  padding:0;
+}
+
+body{
+  background: linear-gradient(135deg, #0f4c81, #ffffff);
+  background-attachment: fixed;
+  min-height:100vh;
+}
+
+
+header{
+  text-align:center;
+  padding:24px 16px;
+}
+
+header .logo{
+  max-width:200px;
+  height:auto;
+  margin:0 auto 20px;
+  display:block;
+  background:#000;
+  padding:16px;
+  border-radius:8px;
+}
+
+@media (max-width:768px){
+  header .logo{
+    max-width:150px;
+    margin-bottom:16px;
+  }
+}
+
+@media (max-width:480px){
+  header .logo{
+    max-width:120px;
+    margin-bottom:12px;
+  }
+}
+
+header h1{
+    filter: drop-shadow(0 0 6px rgba(255,255,255,0.4));
+  font-family: 'Blanka', sans-serif;
+  font-size: clamp(26px, 6vw, 46px);
+  line-height: 1.2;
+  letter-spacing: 2px;
+
+  color: #ffffff;
+
+  text-shadow:
+    2px 2px 0px #000,
+    4px 4px 0px #000;
+
+  animation: tectonic 3s ease-in-out infinite;
+}
+
+
+header p{
+  margin-top:8px;
+  font-weight:800;
+  font-size:clamp(14px,3vw,18px);
+  color:#000;
+  font-style:italic;
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:16px;
+  width:100%;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+}
+
+@media (max-width:1024px){
+  .container{
+    padding:16px;
+  }
+  .grid{
+    gap:16px;
+  }
+}
+
+@media (max-width:768px){
+  .grid{
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+  .container{
+    padding:12px;
+  }
+  header{
+    padding:20px 12px;
+  }
+}
+
+@media (max-width:480px){
+  .container{
+    padding:10px;
+  }
+  header{
+    padding:16px 10px;
+  }
+  .grid{
+    gap:12px;
+  }
+}
+
+.card{
+  background:var(--card);
+  border-radius:16px;
+  padding:12px;
+  border:px dashed #000;
+  box-shadow:none;
+  display:flex;
+  flex-direction:column;
+}
+
+.card img{
+  width:100%;
+  border-radius:12px;
+  display:block;
+  margin-bottom:12px;
+  height:auto;
+}
+
+.card-text{
+  color:#fff;
+  text-shadow:
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000;
+  font-weight:600;
+  margin:0 0 12px 0;
+  text-align:center;
+  font-size:clamp(14px,2.5vw,18px);
+}
+
+@media (max-width:480px){
+  .card{
+    padding:10px;
+  }
+  .card-text{
+    font-size:14px;
+    margin:0 0 10px 0;
+  }
+}
+
+input,textarea,select{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:2px solid #000;
+  margin-top:0;
+  font-size:clamp(14px,2vw,16px);
+  background:#d1dbdb;
+  font-family:Inter,sans-serif;
+}
+
+select{
+  cursor:pointer;
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23000' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+  padding-right:40px;
+}
+
+textarea{
+  min-height:120px;
+}
+
+.big-box{
+  margin-top:24px;
+  background:hwb(205 14% 47%);
+  border-radius:16px;
+  padding:20px;
+  border:2px solid #000;
+}
+
+.big-box b{
+  font-size:clamp(16px,3vw,20px);
+  display:block;
+  margin-bottom:12px;
+}
+
+.submit-btn{
+  display:block;
+  margin:20px auto 0;
+  padding:14px 36px;
+  border-radius:999px;
+  border:2px solid #000;
+  background:var(--accent);
+  font-weight:800;
+  cursor:pointer;
+  font-size:clamp(14px,2.5vw,18px);
+  width:auto;
+  min-width:120px;
+  transition: all 0.1s ease;
+  user-select: none;
+}
+
+.submit-btn:active{
+  transform: scale(0.95);
+  background: #eab308;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+@media (max-width:480px){
+  .big-box{
+    padding:16px;
+    margin-top:20px;
+  }
+  input,textarea{
+    padding:12px;
+  }
+  .submit-btn{
+    padding:12px 28px;
+    width:100%;
+    max-width:200px;
+  }
+}
+
+footer{
+  text-align:center;
+  margin:24px 0;
+  font-size:clamp(12px,2vw,14px);
+  padding:0 16px;
+}
+
+.footer-content{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+}
+
+.footer-text{
+  margin:0;
+}
+
+.social-links{
+  display:flex;
+  gap:16px;
+  align-items:center;
+  justify-content:center;
+}
+
+.social-links a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  transition:transform 0.2s;
+}
+
+.social-links a:hover{
+  transform:scale(1.1);
+}
+
+.social-icon{
+  width:24px;
+  height:24px;
+  fill:#000;
+}
+
+@media (max-width:480px){
+  footer{
+    margin:20px 0;
+    padding:0 10px;
+  }
+  .social-icon{
+    width:20px;
+    height:20px;
+  }
+  .social-links{
+    gap:12px;
+  }
+}
+
+/* SUCCESS MODAL */
+.modal{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,.8);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:1100; /* Higher than confetti */
+  will-change: opacity;
+}
+
+.modal-content{
+  background:#fff;
+  padding:40px 30px;
+  border-radius:20px;
+  text-align:center;
+  animation:pop .4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  margin:20px;
+  max-width:450px;
+  width:calc(100% - 40px);
+  border: 4px solid #000;
+  box-shadow: 12px 12px 0 #000;
+  position: relative;
+}
+
+@media (max-width:480px){
+  .modal-content{
+    padding:20px;
+    margin:16px;
+    width:calc(100% - 32px);
+  }
+}
+
+@keyframes pop{
+  from{transform:scale(.5);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+/* CONFETTI */
+.confetti{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:1000;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.confetti-piece{
+  position:absolute;
+  background:currentColor;
+  animation:confettiFall 4s ease-out forwards;
+}
+
+.confetti-piece.square{
+  width:10px;
+  height:10px;
+}
+
+.confetti-piece.rectangle{
+  width:8px;
+  height:14px;
+}
+
+.confetti-piece.circle{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+}
+
+.confetti-piece.large{
+  width:14px;
+  height:14px;
+}
+
+.confetti-piece.small{
+  width:6px;
+  height:6px;
+}
+
+@keyframes confettiFall{
+  0%{
+    transform:translateY(-10px) translateX(0) rotate(0deg);
+    opacity:1;
+  }
+  100%{
+    transform:translateY(110vh) translateX(calc(var(--drift) * 100px)) rotate(720deg);
+    opacity:0;
+  }
+}
+@keyframes tectonic {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-3px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(2px) rotate(1deg);
+  }
+  75% {
+    transform: translateY(-2px) rotate(-0.5deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>BLAZE~26</h1>
+  <p>Register Page</p>
+</header>
+
+<div class="container">
+
+<form id="suggestionForm">
+
+<div class="grid">
+  <div class="card">
+    <h3>NAME:</h3>
+    <input id="name" placeholder="Name: Enter Your Name Here" required>
+  </div>
+
+  <div class="card">
+     <h3>COLLEGE:</h3>
+    <input id="college" placeholder="College: Enter Your College Name Here" required>
+  </div>
+
+  <div class="card">
+     <h3>DEPARTMENT:</h3>
+    <input id="department" placeholder="Department">
+  </div>
+
+  <div class="card">
+     <h3>MOBILE NUMBER:</h3>
+    <input id="mobilenumber" placeholder="***** *****">
+  </div>
+
+  <div class="card">
+     <h3>GMAIL ID:</h3>
+    <input id="email" placeholder="Gmail Id">
+  </div>
+
+  <div class="card">
+     <h3>DISTRICT:</h3>
+    <select id="city" required>
+      <option value="">Select District</option>
+      <option value="Ariyalur">Ariyalur</option>
+      <option value="Chengalpattu">Chengalpattu</option>
+      <option value="Chennai">Chennai</option>
+      <option value="Coimbatore">Coimbatore</option>
+      <option value="Cuddalore">Cuddalore</option>
+      <option value="Dharmapuri">Dharmapuri</option>
+      <option value="Dindigul">Dindigul</option>
+      <option value="Erode">Erode</option>
+      <option value="Kallakurichi">Kallakurichi</option>
+      <option value="Kanchipuram">Kanchipuram</option>
+      <option value="Kanyakumari">Kanyakumari</option>
+      <option value="Karur">Karur</option>
+      <option value="Krishnagiri">Krishnagiri</option>
+      <option value="Madurai">Madurai</option>
+      <option value="Mayiladuthurai">Mayiladuthurai</option>
+      <option value="Nagapattinam">Nagapattinam</option>
+      <option value="Namakkal">Namakkal</option>
+      <option value="Nilgiris">Nilgiris</option>
+      <option value="Perambalur">Perambalur</option>
+      <option value="Pudukkottai">Pudukkottai</option>
+      <option value="Ramanathapuram">Ramanathapuram</option>
+      <option value="Ranipet">Ranipet</option>
+      <option value="Salem">Salem</option>
+      <option value="Sivaganga">Sivaganga</option>
+      <option value="Tenkasi">Tenkasi</option>
+      <option value="Thanjavur">Thanjavur</option>
+      <option value="Theni">Theni</option>
+      <option value="Thoothukudi">Thoothukudi</option>
+      <option value="Tiruchirappalli">Tiruchirappalli</option>
+      <option value="Tirunelveli">Tirunelveli</option>
+      <option value="Tirupathur">Tirupathur</option>
+      <option value="Tiruppur">Tiruppur</option>
+      <option value="Tiruvallur">Tiruvallur</option>
+      <option value="Tiruvannamalai">Tiruvannamalai</option>
+      <option value="Tiruvarur">Tiruvarur</option>
+      <option value="Vellore">Vellore</option>
+      <option value="Villupuram">Villupuram</option>
+      <option value="Virudhunagar">Virudhunagar</option>
+    </select>
+  </div>
+</div>
+<br>
+<div class="card">
+  <h3>NUMBER OF PARTICIPATION:</h3>
+  <input id="participation" type="number" min="1" value="1"
+         placeholder="Enter Number of Participants"
+         oninput="calculateAmount()" required>
+</div>
+<br>
+<div class="card">
+  <h3>TOTAL AMOUNT:</h3>
+  <input id="totalAmount" value="₹100" readonly>
+</div>
+
+<div class="big-box">
+
+  <b>PAYMENT DETAILS</b>
+
+  <p style="margin-bottom:10px;font-weight:bold;">
+    Amount: ₹100 per participant
+  </p>
+
+  <!-- QR CODE IMAGE -->
+  <div style="text-align:center;margin:15px 0;">
+    <img src="assests/qr.png"
+         alt="QR Code"
+         style="max-width:220px;border:2px solid #000;border-radius:12px;">
+  </div>
+
+  <br>
+
+  <div class="card">
+  <h3>PAYMENT ID:</h3>
+  <input id="paymentId" placeholder="Enter Payment Transaction ID" required>
+</div>
+<br><br>
+
+  <!-- PAYMENT FILE UPLOAD -->
+  <label><b>UPLOAD PAYMENT SCREENSHOT / RECEIPT:</b></label>
+  <input type="file" id="paymentFile"
+         accept=".jpg,.jpeg,.png,.pdf" required>
+
+</div>
+
+<div class="big-box">
+  <b>EVENT NAME:</b>
+  <textarea id="topic"
+            placeholder="What event should we participate?"
+            required></textarea>
+</div>
+
+<button class="submit-btn" type="submit">Submit</button>
+<button id="downloadBtn" class="submit-btn" style="display:none;"
+        onclick="downloadPDF()">
+  Download Registration PDF
+</button>
+
+</form>
+</div>
+
+<footer>
+  <div class="footer-content">
+    <p class="footer-text">Made by EIEA dept with ❤️</p>
+    <div class="social-links">
+      <a href="https://www.linkedin.com/company/eiegct/" target="_blank" aria-label="LinkedIn">
+        <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+      </a>
+      <a href="https://www.instagram.com/eiea_gct?igsh=cW5kNjFwN284Zmlw" target="_blank" aria-label="Instagram">
+        <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- SUCCESS MODAL -->
+<div class="modal" id="successModal">
+  <div class="modal-content">
+    <div style="font-size: 60px; margin-bottom: 20px;">🎉</div>
+    <h2 style="font-size: 28px; margin-bottom: 10px; font-weight: 800; color: #000;">Submitted Successfully!</h2>
+    <p style="font-size: 18px; margin-bottom: 30px; color: #333;">Thanks for your suggestion, Nanba!</p>
+    <button onclick="document.getElementById('successModal').style.display='none'" 
+            style="padding: 15px 40px; border-radius: 999px; border: 3px solid #000; background: var(--accent); cursor: pointer; font-weight: 800; font-size: 18px; box-shadow: 4px 4px 0 #000; transition: all 0.2s;">
+      Close
+    </button>
+  </div>
+</div>
+
+<img id="collegeLogo" src="College Logo.png" style="display:none;">
+<img id="deptLogo" src="Departme Logo.png" style="display:none;">
+
+<!-- FIREBASE (UNCHANGED) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+firebase.initializeApp({
+    apiKey: "AIzaSyDAa9L8bhkR-_CL7Zs_8AhQx3tLOv0IJTo",
+  authDomain: "brototype-86048.firebaseapp.com",
+  projectId: "brototype-86048",
+  storageBucket: "brototype-86048.firebasestorage.app",
+  messagingSenderId: "713094373876",
+  appId: "1:713094373876:web:d4a63d74d45901e05e99a1"
+});
+
+const db = firebase.firestore();
+const form = document.getElementById("suggestionForm");
+
+if (form) {
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    // 1. GET VALUES
+    const nameVal = document.getElementById("name").value.trim();
+    const collegeVal = document.getElementById("college").value.trim();
+    const departmentVal = document.getElementById("department").value.trim();
+    const mobileVal = document.getElementById("mobilenumber").value.trim();
+    const emailVal = document.getElementById("email").value.trim();
+    const cityVal = document.getElementById("city").value.trim();
+const participationCount = document.getElementById("participation").value.trim();
+const totalAmount = document.getElementById("totalAmount").value.trim();
+    const topicVal = document.getElementById("topic").value.trim();
+    const paymentIdVal = document.getElementById("paymentId").value.trim();
+    
+
+const now = new Date();
+
+pdfData = {
+  name: document.getElementById("name").value,
+  college: document.getElementById("college").value,
+  department: document.getElementById("department").value,
+  mobile: document.getElementById("mobilenumber").value,
+  email: document.getElementById("email").value,
+  district: document.getElementById("city").value,
+  participation: document.getElementById("participation").value,
+  amount: document.getElementById("totalAmount").value,
+  event: document.getElementById("topic").value,
+  paymentId: document.getElementById("paymentId").value,
+
+  date: now.toLocaleDateString(),
+  time: now.toLocaleTimeString()
+};
+
+
+
+    // 2. INSTANT SUCCESS (Optimistic UI)
+    // We show the success modal and reset the form immediately 
+    // so the user doesn't have to wait for the network.
+    showSuccess();
+    form.reset();
+
+    // 3. SILENT BACKGROUND SAVE
+    // This runs in the background. The user is already happy!
+      db.collection("eventRegistratio").add({
+
+    name: nameVal,
+    college: collegeVal,
+    department: departmentVal,
+    mobilenumber: mobileVal,
+    email: emailVal || "",
+    city: cityVal,
+    participation: participationCount,
+    amount: totalAmount,
+    topic: topicVal,
+    paymentId:paymentIdVal,
+
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+
+  })
+  .then(() => {
+
+    alert("Registration Successful!");
+
+    // SHOW PDF DOWNLOAD BUTTON
+    document.getElementById("downloadBtn").style.display = "block";
+
+  })
+  .catch((err) => {
+    alert("Error Saving Data");
+  });
+
+});
+}
+
+function calculateAmount() {
+  let count = document.getElementById("participation").value;
+
+  if (count < 1 || count == "") {
+    count = 1;
+    document.getElementById("participation").value = 1;
+  }
+
+  let total = count * 100;
+
+  document.getElementById("totalAmount").value = "₹" + total;
+}
+
+/* POPUP + CONFETTI (OPTIMIZED) */
+function showSuccess(){
+  const modal = document.getElementById("successModal");
+  if (!modal) return;
+  
+  // Show modal immediately to provide instant feedback
+  modal.style.display="flex";
+
+  // Clear any existing confetti containers
+  const containers = document.querySelectorAll(".confetti");
+  containers.forEach(c => c.remove());
+
+  // Use requestAnimationFrame to defer heavy DOM creation 
+  // until the modal has been rendered by the browser
+  requestAnimationFrame(() => {
+    const colors=['#ff0000','#00ff00','#0000ff','#ffff00','#ff00ff','#00ffff','#ff8800','#8800ff','#ff0088','#00ff88','#ff6600','#6600ff'];
+    const confettiCount = 150; // Optimized count
+    const shapes=['square','rectangle','circle'];
+    
+    const confettiContainer = document.createElement("div");
+    confettiContainer.className = "confetti";
+    
+    // Use DocumentFragment for batch DOM injection (prevents multiple reflows)
+    const fragment = document.createDocumentFragment();
+
+    for(let i=0; i<confettiCount; i++){
+      const piece = document.createElement("div");
+      const shape = shapes[Math.floor(Math.random()*shapes.length)];
+      piece.className = "confetti-piece " + shape;
+      
+      const size = Math.random();
+      if(size > 0.75) piece.classList.add("large");
+      else if(size < 0.25) piece.classList.add("small");
+      
+      piece.style.color = colors[Math.floor(Math.random()*colors.length)];
+      piece.style.left = Math.random() * 100 + "%";
+      piece.style.setProperty('--drift', (Math.random() - 0.5) * 2);
+      piece.style.animationDelay = Math.random() * 0.5 + "s";
+      piece.style.animationDuration = (2 + Math.random() * 2) + "s";
+      
+      fragment.appendChild(piece);
+    }
+
+    confettiContainer.appendChild(fragment);
+    document.body.appendChild(confettiContainer);
+
+    // Auto-cleanup confetti elements after animation
+    setTimeout(() => {
+      if (confettiContainer.parentNode) {
+        confettiContainer.remove();
+      }
+    }, 5000);
+  });
+}
+
+function getBase64FromImage(img) {
+  return new Promise((resolve) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = img.width;
+    canvas.height = img.height;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0);
+    resolve(canvas.toDataURL("image/png"));
+  });
+}
+
+
+
+async function downloadPDF() {
+
+  const { jsPDF } = window.jspdf;
+  let doc = new jsPDF();
+  let pageWidth = doc.internal.pageSize.getWidth();
+
+  // ===== Layout Settings =====
+  const paddingTopBottom = 10;
+  const cardSpacing = 10;
+  const lineHeight = 8;
+
+  // Left aligned Q&A block positions
+  const labelRightEdge = 60;  // Question right edge
+  const colonX = 65;          // Colon fixed vertical line
+  const valueX = 70;         // Answer start
+
+  // ================= HEADER =================
+
+  const collegeLogo = document.getElementById("collegeLogo");
+  const deptLogo = document.getElementById("deptLogo");
+
+  const collegeLogoBase64 = await getBase64FromImage(collegeLogo);
+  const deptLogoBase64 = await getBase64FromImage(deptLogo);
+
+  doc.addImage(collegeLogoBase64, "PNG", 15, 10, 25, 25);
+  doc.addImage(deptLogoBase64, "PNG", 170, 10, 25, 25);
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(14);
+  doc.text("Government College of Technology", pageWidth / 2, 18, { align: "center" });
+
+  doc.setFontSize(12);
+  doc.text("Department of Electronics & Instrumentation Engineering(EIEA)", pageWidth / 2, 25, { align: "center" });
+
+  doc.setFontSize(13);
+  doc.text("Registration Details", pageWidth / 2, 32, { align: "center" });
+
+  doc.line(15, 40, 195, 40);
+
+  let currentY = 50;
+
+  // ================= CARD 1 =================
+
+  const card1Lines = 5;
+  const card1Height = paddingTopBottom * 2 + (card1Lines * lineHeight);
+
+  doc.setFillColor(245, 245, 245);
+  doc.roundedRect(15, currentY, 180, card1Height, 6, 6, "F");
+
+  let y = currentY + paddingTopBottom + 5;
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(18);
+  doc.setTextColor(180, 0, 0);
+  doc.text("BLAZE'26", 30, y);
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(12);
+  doc.setTextColor(0, 0, 0);
+
+  y += lineHeight;
+  doc.text("23 February 2026, 9:00 AM Onwards", 30, y);
+
+  y += lineHeight;
+  doc.text("EIE Block,", 30, y);
+
+  y += lineHeight;
+  doc.text("Government College of Technology,", 30, y);
+
+  y += lineHeight;
+  doc.text("Coimbatore - 641 013.", 30, y);
+
+  currentY += card1Height + cardSpacing;
+
+  // ================= COMMON ROW FUNCTION =================
+
+ function addRow(label, value, color = [0, 0, 140]) {
+
+  const labelX = 30;   // All labels start SAME position
+  const colonX = 80;   // Fixed colon vertical line
+  const valueX = 90;   // Answer start
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(11);
+  doc.setTextColor(...color);
+
+  // Label (LEFT aligned)
+  doc.text(label, labelX, y);
+
+  // Colon (fixed position)
+  doc.text(":", colonX, y);
+
+  // Value (LEFT aligned)
+  doc.setFont("helvetica", "normal");
+  doc.setTextColor(0, 0, 0);
+  doc.text(String(value || "-"), valueX, y);
+
+  y += lineHeight;
+}
+
+
+  // ================= CARD 2 =================
+
+  const details = [
+    ["Name", pdfData.name],
+    ["College", pdfData.college],
+    ["Department", pdfData.department],
+    ["Mobile", pdfData.mobile],
+    ["Email", pdfData.email],
+    ["Payment ID", pdfData.paymentId],
+    ["District", pdfData.district],
+    ["Participants", pdfData.participation],
+    ["Total Amount", pdfData.amount]
+  ];
+
+  const card2Height = paddingTopBottom * 2 + (details.length * lineHeight);
+
+  doc.setFillColor(230, 240, 255);
+  doc.roundedRect(15, currentY, 180, card2Height, 6, 6, "F");
+
+  y = currentY + paddingTopBottom + 5;
+
+  details.forEach(item => {
+    addRow(item[0], item[1], [0, 0, 140]);
+  });
+
+  currentY += card2Height + cardSpacing;
+
+  // ================= CARD 3 =================
+
+  const eventDetails = [
+    ["Registered Event", pdfData.event],
+    ["Report Time", "9:00 AM"]
+  ];
+
+  const card3Height = paddingTopBottom * 2 + (eventDetails.length * lineHeight) + 15;
+
+  doc.setFillColor(235, 255, 235);
+  doc.roundedRect(15, currentY, 180, card3Height, 6, 6, "F");
+
+  y = currentY + paddingTopBottom + 5;
+
+  eventDetails.forEach(item => {
+    addRow(item[0], item[1], [0, 100, 0]);
+  });
+
+  y += 6;
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(12);
+  doc.setTextColor(0, 100, 0);
+  doc.text("Thanks for Registration!", pageWidth / 2, y, { align: "center" });
+
+  y += 6;
+
+  let now = new Date();
+  let generated = now.toLocaleDateString() + " - " + now.toLocaleTimeString();
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(10);
+  doc.setTextColor(0, 0, 0);
+  doc.text("Generated on: " + generated, pageWidth / 2, y, { align: "center" });
+
+  doc.save(pdfData.name + "_BLAZE26_Registration.pdf");
+}
+</script>
+
+</body>
+</html>
